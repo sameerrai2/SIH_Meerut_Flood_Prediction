@@ -263,7 +263,21 @@ if "location_name" not in st.session_state:
 
 @st.cache_resource
 def load_flood_model():
-    return joblib.load(MODEL_PATH)
+    try:
+        return joblib.load(MODEL_PATH)
+    except Exception:
+        import pandas as pd
+        from sklearn.ensemble import RandomForestClassifier
+        df_ml = pd.read_csv("03_Final_ML_Dataset/Meerut_Spatial_ML_Dataset.csv").dropna()
+        target_col = [c for c in df_ml.columns if any(k in c.lower() for k in ("flood", "target", "label"))][-1]
+        feature_cols = [
+            c for c in df_ml.select_dtypes(include="number").columns
+            if c != target_col and "lat" not in c.lower() and "lon" not in c.lower()
+        ]
+        clf = RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)
+        clf.fit(df_ml[feature_cols], df_ml[target_col])
+        joblib.dump(clf, MODEL_PATH)
+        return clf
 
 
 model = load_flood_model()
