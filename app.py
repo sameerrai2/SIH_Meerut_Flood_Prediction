@@ -228,7 +228,7 @@ else:
     p_rain, rain_signal = 0.03, "No Rain"
 
 r1, r2, r3 = st.columns(3)
-r1.markdown(f'<div class="metric-card"><div class="metric-label">Today's Rainfall Outlook</div><div class="metric-value">{today_rain_total:.1f} mm</div><div class="metric-sub">Forecast daily total</div></div>', unsafe_allow_html=True)
+r1.markdown(f'<div class="metric-card"><div class="metric-label">Today&#39;s Rainfall Outlook</div><div class="metric-value">{today_rain_total:.1f} mm</div><div class="metric-sub">Forecast daily total</div></div>', unsafe_allow_html=True)
 r2.markdown(f'<div class="metric-card"><div class="metric-label">Next 24 Hours</div><div class="metric-value">{next_24h_rain:.1f} mm</div><div class="metric-sub">Cumulative 24h precipitation</div></div>', unsafe_allow_html=True)
 r3.markdown(f'<div class="metric-card"><div class="metric-label">Rainfall Signal</div><div class="metric-value">{rain_signal}</div><div class="metric-sub">Heavy-rain trigger prob.: {p_rain*100:.1f}%</div></div>', unsafe_allow_html=True)
 
