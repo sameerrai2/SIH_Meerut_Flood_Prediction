@@ -1,0 +1,78 @@
+{
+  "city": "Meerut",
+  "winning_model": "XGBoost",
+  "model_file_format": "xgboost_json",
+  "target": "heavy_rain",
+  "heavy_rain_threshold_mm": 64.5,
+  "features_in_order": [
+    "season_sin",
+    "season_cos",
+    "is_monsoon_season",
+    "rainfall_lag1",
+    "rainfall_lag2",
+    "rainfall_lag3",
+    "rainfall_lag5",
+    "rainfall_sum_3d",
+    "rainfall_sum_7d",
+    "rainfall_sum_14d",
+    "wet_spell_length_lag1",
+    "dry_spell_length_lag1",
+    "temperature_mean_lag1",
+    "temperature_max_lag1",
+    "temperature_min_lag1",
+    "dewpoint_mean_lag1",
+    "moisture_index_lag1",
+    "pressure_mean_lag1",
+    "pressure_tendency_3d",
+    "wind_speed_mean_lag1",
+    "wind_speed_max_lag1",
+    "wind_speed_anomaly_lag1",
+    "cloud_cover_mean_lag1",
+    "cloud_cover_max_lag1",
+    "cloud_trend_3d",
+    "era5_precip_mm_lag1"
+  ],
+  "recommended_threshold_balanced": 0.53,
+  "recommended_threshold_high_recall": 0.08,
+  "train_period": [
+    "2000-01-31",
+    "2020-04-18"
+  ],
+  "final_test_period": [
+    "2023-02-24",
+    "2025-12-31"
+  ],
+  "final_test_metrics": {
+    "threshold": 0.53,
+    "pr_auc": 0.09499573126285761,
+    "precision": 0.16666666666666666,
+    "recall": 0.08333333333333333,
+    "f1": 0.1111111111111111,
+    "brier_score": 0.01452441606670618,
+    "true_positive": 1,
+    "false_positive": 5,
+    "false_negative": 11,
+    "true_negative": 1025,
+    "actual_heavy_days": 12,
+    "flagged_days": 6
+  },
+  "final_test_metrics_high_recall": {
+    "threshold": 0.08,
+    "pr_auc": 0.09499573126285761,
+    "precision": 0.10344827586206896,
+    "recall": 0.25,
+    "f1": 0.14634146341463414,
+    "brier_score": 0.01452441606670618,
+    "true_positive": 3,
+    "false_positive": 26,
+    "false_negative": 9,
+    "true_negative": 1004,
+    "actual_heavy_days": 12,
+    "flagged_days": 29
+  },
+  "known_limitations": [
+    "Trained on one grid point (Meerut) only -- not yet valid for other cities without retraining.",
+    "Heavy-rainfall days are extremely rare (<1% of days), so test-set counts are small and metrics can shift a lot with a few events.",
+    "Weather inputs come from ERA5 reanalysis (a scientifically reconstructed record), which is a stand-in for the live NWP/weather-station/satellite feed the deployed system should eventually use -- see README for the integration plan."
+  ]
+}
